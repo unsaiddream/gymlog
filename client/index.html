@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymLog · Training journal</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>▰ GymLog</strong><span>TRAINING JOURNAL</span></header>
+<main>
+<h1>Workout history</h1>
+<form id="entry">
+<label>Exercise<input name="exercise" placeholder="Bench press" required maxlength="80" pattern=".*\S.*"></label>
+<label>Weight (kg)<input name="weight" type="number" min="0" step="any" required></label>
+<label>Sets<input name="sets" type="number" min="1" required></label>
+<label>Reps<input name="reps" type="number" min="1" required></label>
+<label>Date<input name="date" type="date" required></label>
+<button id="save">+ Add workout</button><button type="button" hidden id="cancel">Cancel</button>
+</form>
+<input id="search" type="search" aria-label="Search exercises" placeholder="Search exercises">
+<p role="alert"></p>
+<section aria-live="polite"></section>
+</main>
+<script src="script.js"></script>
+</html>
