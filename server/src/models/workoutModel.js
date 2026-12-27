@@ -27,17 +27,17 @@ const workouts = [
 
 let nextId = 4;
 
-function getAllWorkouts(search = "") {
+export function getAllWorkouts(search = "") {
     return workouts.filter(workout =>
         workout.exercise.toLowerCase().includes(search.toLowerCase())
     );
 }
 
-function getWorkoutById(id) {
+export function getWorkoutById(id) {
     return workouts.find(workout => workout.id === Number(id));
 }
 
-function createWorkout(data) {
+export function createWorkout(data) {
     const workout = {
         id: nextId++,
         exercise: data.exercise,
@@ -51,7 +51,7 @@ function createWorkout(data) {
     return workout;
 }
 
-function updateWorkout(id, data) {
+export function updateWorkout(id, data) {
     const workout = getWorkoutById(id);
     if (!workout) return null;
 
@@ -64,18 +64,10 @@ function updateWorkout(id, data) {
     return workout;
 }
 
-function deleteWorkout(id) {
+export function deleteWorkout(id) {
     const index = workouts.findIndex(w => w.id === Number(id));
     if (index === -1) return false;
 
     workouts.splice(index, 1);
     return true;
 }
-
-module.exports = {
-    getAllWorkouts,
-    getWorkoutById,
-    createWorkout,
-    updateWorkout,
-    deleteWorkout
-};

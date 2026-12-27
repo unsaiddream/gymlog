@@ -1,13 +1,16 @@
-const model = require("../models/workoutModel");
+import * as model from '../models/workoutModel.js'
 
-function getAllWorkouts(req, res) {
-    const search = req.query.search || "";
+export function getAllWorkouts(req, res) {
+    const { search = "" } = req.query;
+    if (typeof search !== "string") {
+        return res.status(400).json({ message: "Provide a single search string" });
+    }
     const workouts = model.getAllWorkouts(search);
     return res.status(200).json(workouts);
 }
 
-function getWorkoutById(req, res) {
-    const workout = model.getWorkoutById(req.params.id);
+export function getWorkoutById(req, res) {
+    const workout = model.getWorkoutById(req.workoutId);
 
     if (!workout) {
         return res.status(404).json({
@@ -17,8 +20,3 @@ function getWorkoutById(req, res) {
 
     return res.status(200).json(workout);
 }
-
-module.exports = {
-    getAllWorkouts,
-    getWorkoutById
-};
